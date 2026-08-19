@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.guilhermemoreno.gestao_vagas.modules.candidate.CandidateEntity;
 import com.guilhermemoreno.gestao_vagas.modules.candidate.CandidateRepository;
-
+import com.guilhermemoreno.gestao_vagas.exceptions.UserAlreadyExists;
 import jakarta.validation.Valid;
 
 @RestController
@@ -21,6 +21,11 @@ public class CandidateController {
 
     @PostMapping("/")
     public CandidateEntity create(@Valid @RequestBody CandidateEntity candidate) { 
+
+        this.candidateRepository.findByUsernameOrEmail(candidate.getUsername(), candidate.getEmail())
+            .ifPresent(c -> {
+                throw new UserAlreadyExists("Usuário ou email já cadastrado");
+            });
         return this.candidateRepository.save(candidate);
     }
 }
