@@ -10,6 +10,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 import org.hibernate.validator.constraints.Length;
+
 // Lombok para gerar os getters, setters, toString, equals e hashCode
 @Data
 @Entity(name = "candidate")
